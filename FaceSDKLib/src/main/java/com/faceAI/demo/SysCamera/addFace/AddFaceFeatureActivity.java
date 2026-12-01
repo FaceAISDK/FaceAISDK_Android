@@ -3,8 +3,6 @@ package com.faceAI.demo.SysCamera.addFace;
 import static android.view.View.GONE;
 import static com.ai.face.base.addFace.AddFaceDispose.PERFORMANCE_MODE_ACCURATE;
 import static com.ai.face.base.addFace.AddFaceDispose.PERFORMANCE_MODE_FAST;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.*;
-import static com.ai.face.faceVerify.verify.VerifyStatus.VERIFY_DETECT_TIPS_ENUM.*;
 import static com.faceAI.demo.FaceAISettingsActivity.FRONT_BACK_CAMERA_FLAG;
 import static com.faceAI.demo.FaceAISettingsActivity.SYSTEM_CAMERA_DEGREE;
 import static com.faceAI.demo.SysCamera.verify.FaceVerificationActivity.USER_FACE_ID_KEY;
@@ -40,6 +38,7 @@ import com.faceAI.demo.FaceSDKConfig;
 import com.faceAI.demo.R;
 import com.faceAI.demo.SysCamera.camera.FaceCameraXFragment;
 import com.faceAI.demo.base.AbsBaseActivity;
+import com.faceAI.demo.base.view.FaceCaptureTips;
 import com.faceAI.demo.base.view.FaceCoverView;
 import com.tencent.mmkv.MMKV;
 import java.util.Objects;
@@ -137,7 +136,10 @@ public class AddFaceFeatureActivity extends AbsBaseActivity {
 
             @Override
             public void onProcessTips(int actionCode) {
-                AddFaceTips(actionCode);
+                int message = FaceCaptureTips.messageFor(actionCode);
+                if (message != 0) {
+                    faceCoverView.setTipsText(message);
+                }
             }
         });
 
@@ -163,47 +165,6 @@ public class AddFaceFeatureActivity extends AbsBaseActivity {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_camerax, cameraXFragment).commit();
 
-    }
-
-
-    /**
-     * 添加人脸过程中的提示
-     *
-     */
-    private void AddFaceTips(int tipsCode) {
-        switch (tipsCode) {
-            case NO_FACE_REPEATEDLY:
-                faceCoverView.setTipsText(R.string.no_face_detected_tips);
-                break;
-
-            case FACE_TOO_SMALL:
-                faceCoverView.setTipsText(R.string.come_closer_tips);
-                break;
-            case FACE_TOO_LARGE:
-                faceCoverView.setTipsText(R.string.far_away_tips);
-                break;
-            case CLOSE_EYE:
-                faceCoverView.setTipsText(R.string.no_close_eye_tips);
-                break;
-            case HEAD_CENTER:
-                faceCoverView.setTipsText(R.string.keep_face_tips);
-                break;
-            case TILT_HEAD:
-                faceCoverView.setTipsText(R.string.no_tilt_head_tips);
-                break;
-            case HEAD_LEFT:
-                faceCoverView.setTipsText(R.string.head_turn_left_tips);
-                break;
-            case HEAD_RIGHT:
-                faceCoverView.setTipsText(R.string.head_turn_right_tips);
-                break;
-            case HEAD_UP:
-                faceCoverView.setTipsText(R.string.no_look_up_tips);
-                break;
-            case HEAD_DOWN:
-                faceCoverView.setTipsText(R.string.no_look_down_tips);
-                break;
-        }
     }
 
 

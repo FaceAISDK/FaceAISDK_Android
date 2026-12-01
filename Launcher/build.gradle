@@ -6,8 +6,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        versionCode 20261009
-        versionName "20261009"
+        versionCode 20261130
+        versionName "20261130"
         applicationId "com.ai.face.Demo" //Demo App Name
         minSdk 23
         targetSdk 36

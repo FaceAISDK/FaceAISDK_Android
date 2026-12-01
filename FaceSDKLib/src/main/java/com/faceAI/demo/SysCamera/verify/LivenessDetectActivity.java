@@ -42,6 +42,7 @@ import com.tencent.mmkv.MMKV;
 public class LivenessDetectActivity extends AbsBaseActivity {
     private FaceCoverView faceCoverView;
     private final FaceVerifyUtils faceVerifyUtils = new FaceVerifyUtils();
+    private final VerifyRetryDialog retryDialog = new VerifyRetryDialog(faceVerifyUtils::retryVerify);
     private FaceCameraXFragment cameraXFragment;
     public static final String FACE_LIVENESS_TYPE = "FACE_LIVENESS_TYPE";  //活体检测的类型
     public static final String MOTION_STEP_SIZE = "MOTION_STEP_SIZE";   //动作活体的步骤数
@@ -50,7 +51,6 @@ public class LivenessDetectActivity extends AbsBaseActivity {
     public static final String ALLOW_MULTI_FACES = "ALLOW_MULTI_FACES"; //是否允许有多人出现在镜头Key
     public static final String SHOW_RESULT_TIPS = "SHOW_RESULT_TIPS"; //是否显示结果提示还是留给插件调用方处理
     private  boolean allowMultiFaces = true; //是否允许有多人出现在镜头
-    private int retryTime = 0; //记录失败尝试的次数
 
     //NONE表示无活体，MOTION表示动作活体，COLOR_FLASH表示炫彩活体（其他种类默认都会包含静默活体，如果仅仅需静默可指定SILENT_LIVE）
     //静默活体效果和摄像头成像有关，炫彩活体不能在强光下使用
@@ -117,20 +117,8 @@ public class LivenessDetectActivity extends AbsBaseActivity {
                         if(livenessValue>silentLivenessThreshold){
                             finishFaceVerify(ALL_LIVENESS_SUCCESS, R.string.liveness_detection_done, livenessValue);
                         }else{
-                            new AlertDialog.Builder(LivenessDetectActivity.this)
-                                    .setMessage(R.string.silent_anti_spoofing_error)
-                                    .setCancelable(false)
-                                    .setNegativeButton(R.string.device_list_cancel_button, (dialog, which) -> {
-                                        finishFaceVerify(SILENT_LIVENESS_FAILED, R.string.silent_anti_spoofing_error, livenessValue);
-                                    })
-                                    .setPositiveButton(retryTime > 2 ? R.string.confirm : R.string.retry, (dialogInterface, i) -> {
-                                        if (retryTime > 2) {
-                                            finishFaceVerify(SILENT_LIVENESS_FAILED, R.string.silent_anti_spoofing_error, livenessValue);
-                                        } else {
-                                            faceVerifyUtils.retryVerify();
-                                        }
-                                        retryTime++;
-                                    }).show();
+                            retryDialog.show(new AlertDialog.Builder(LivenessDetectActivity.this).setMessage(R.string.silent_anti_spoofing_error),
+                                    () -> finishFaceVerify(SILENT_LIVENESS_FAILED, R.string.silent_anti_spoofing_error, livenessValue));
 
                         }
                     }
@@ -197,39 +185,15 @@ public class LivenessDetectActivity extends AbsBaseActivity {
                     break;
 
                 case COLOR_FLASH_LIVE_FAILED:
-                    new AlertDialog.Builder(this)
-                            .setMessage(R.string.color_flash_liveness_failed)
-                            .setCancelable(false)
-                            .setNegativeButton(R.string.device_list_cancel_button, (dialog, which) -> {
-                                finishFaceVerify(COLOR_LIVENESS_FAILED, R.string.color_flash_liveness_failed);
-                            })
-                            .setPositiveButton(retryTime > 2 ? R.string.confirm : R.string.retry, (dialogInterface, i) -> {
-                                if (retryTime > 2) {
-                                    finishFaceVerify(COLOR_LIVENESS_FAILED, R.string.color_flash_liveness_failed);
-                                } else {
-                                    faceVerifyUtils.retryVerify();
-                                }
-                                retryTime++;
-                            }).show();
+                    retryDialog.show(new AlertDialog.Builder(this).setMessage(R.string.color_flash_liveness_failed),
+                            () -> finishFaceVerify(COLOR_LIVENESS_FAILED, R.string.color_flash_liveness_failed));
                     break;
 
                 case COLOR_FLASH_LIGHT_HIGH:
                     LayoutInflater inflater = LayoutInflater.from(this);
                     View dialogView = inflater.inflate(R.layout.dialog_light_warning, null);
-                    new AlertDialog.Builder(this)
-                            .setView(dialogView)
-                            .setCancelable(false)
-                            .setNegativeButton(R.string.device_list_cancel_button, (dialog, which) -> {
-                                finishFaceVerify(COLOR_LIVENESS_LIGHT_TOO_HIGH, R.string.color_flash_light_high);
-                            })
-                            .setPositiveButton(retryTime > 2 ? R.string.confirm : R.string.retry, (dialogInterface, i) -> {
-                                if (retryTime > 2) {
-                                    finishFaceVerify(COLOR_LIVENESS_LIGHT_TOO_HIGH, R.string.color_flash_light_high);
-                                } else {
-                                    faceVerifyUtils.retryVerify();
-                                }
-                                retryTime++;
-                            }).show();
+                    retryDialog.show(new AlertDialog.Builder(this).setView(dialogView),
+                            () -> finishFaceVerify(COLOR_LIVENESS_LIGHT_TOO_HIGH, R.string.color_flash_light_high));
                     break;
 
                 case COLOR_FLASH_START:
@@ -242,21 +206,8 @@ public class LivenessDetectActivity extends AbsBaseActivity {
 
                 // 动作活体检测超时
                 case MOTION_LIVE_TIMEOUT:
-                    new AlertDialog.Builder(this)
-                            .setMessage(R.string.motion_liveness_detection_time_out)
-                            .setCancelable(false)
-                            .setNegativeButton(R.string.device_list_cancel_button, (dialog, which) -> {
-                                finishFaceVerify(MOTION_LIVENESS_TIMEOUT, R.string.face_verify_result_timeout);
-                            })
-                            .setPositiveButton(retryTime > 2 ? R.string.confirm : R.string.retry, (dialogInterface, i) -> {
-                                if (retryTime > 2) {
-                                    finishFaceVerify(MOTION_LIVENESS_TIMEOUT, R.string.face_verify_result_timeout);
-                                } else {
-                                    faceVerifyUtils.retryVerify();
-                                }
-                                retryTime++;
-
-                            }).show();
+                    retryDialog.show(new AlertDialog.Builder(this).setMessage(R.string.motion_liveness_detection_time_out),
+                            () -> finishFaceVerify(MOTION_LIVENESS_TIMEOUT, R.string.face_verify_result_timeout));
                     break;
 
                 // 人脸识别处理中
@@ -302,20 +253,8 @@ public class LivenessDetectActivity extends AbsBaseActivity {
                 //多次没有人脸，想作弊啊🤔️
                 case NO_FACE_REPEATEDLY:
                     setMainTips(R.string.no_face_or_repeat_switch_screen);
-                    new AlertDialog.Builder(this)
-                            .setMessage(R.string.no_face_repeatedly)
-                            .setCancelable(false)
-                            .setNegativeButton(R.string.device_list_cancel_button, (dialog, which) -> {
-                                finishFaceVerify(NO_FACE_MULTI, R.string.face_verify_result_no_face_multi_time);
-                            })
-                            .setPositiveButton(retryTime > 2 ? R.string.confirm : R.string.retry, (dialogInterface, i) -> {
-                                if (retryTime > 2) {
-                                    finishFaceVerify(NO_FACE_MULTI, R.string.face_verify_result_no_face_multi_time);
-                                } else {
-                                    faceVerifyUtils.retryVerify();
-                                }
-                                retryTime++;
-                            }).show();
+                    retryDialog.show(new AlertDialog.Builder(this).setMessage(R.string.no_face_repeatedly),
+                            () -> finishFaceVerify(NO_FACE_MULTI, R.string.face_verify_result_no_face_multi_time));
                     break;
 
                 // ------------ 以下是setSecondTips  -----------------

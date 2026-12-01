@@ -2,8 +2,6 @@ package com.faceAI.demo.UVCCamera.addFace;
 
 import static android.view.View.GONE;
 import static com.ai.face.base.addFace.AddFaceDispose.PERFORMANCE_MODE_FAST;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.*;
-import static com.ai.face.faceVerify.verify.VerifyStatus.VERIFY_DETECT_TIPS_ENUM.*;
 import static com.faceAI.demo.FaceAISettingsActivity.RGB_UVC_CAMERA_DEGREE;
 import static com.faceAI.demo.FaceAISettingsActivity.RGB_UVC_CAMERA_MIRROR_H;
 import static com.faceAI.demo.FaceAISettingsActivity.RGB_UVC_CAMERA_SELECT;
@@ -37,6 +35,7 @@ import com.faceAI.demo.FaceSDKConfig;
 import com.faceAI.demo.R;
 import com.faceAI.demo.UVCCamera.manger.CameraBuilder;
 import com.faceAI.demo.UVCCamera.manger.UVCCameraManager;
+import com.faceAI.demo.base.view.FaceCaptureTips;
 import com.faceAI.demo.databinding.ActivityUvcCameraAddFaceBinding;
 import com.tencent.mmkv.MMKV;
 
@@ -132,7 +131,10 @@ public class AddFace_UVCCameraActivity extends AppCompatActivity {
 
             @Override
             public void onProcessTips(int actionCode) {
-                AddFaceTips(actionCode);
+                int message = FaceCaptureTips.messageFor(actionCode);
+                if (message != 0) {
+                    tipsTextView.setText(message);
+                }
             }
         });
     }
@@ -228,38 +230,4 @@ public class AddFace_UVCCameraActivity extends AppCompatActivity {
         }
     }
 
-    private void AddFaceTips(int actionCode) {
-        switch (actionCode) {
-            case NO_FACE_REPEATEDLY:
-                tipsTextView.setText(R.string.no_face_detected_tips);
-                break;
-            case FACE_TOO_SMALL:
-                tipsTextView.setText(R.string.come_closer_tips);
-                break;
-            case FACE_TOO_LARGE:
-                tipsTextView.setText(R.string.far_away_tips);
-                break;
-            case CLOSE_EYE:
-                tipsTextView.setText(R.string.no_close_eye_tips);
-                break;
-            case HEAD_CENTER:
-                tipsTextView.setText(R.string.keep_face_tips); //2秒后确认图像
-                break;
-            case TILT_HEAD:
-                tipsTextView.setText(R.string.no_tilt_head_tips);
-                break;
-            case HEAD_LEFT:
-                tipsTextView.setText(R.string.head_turn_left_tips);
-                break;
-            case HEAD_RIGHT:
-                tipsTextView.setText(R.string.head_turn_right_tips);
-                break;
-            case HEAD_UP:
-                tipsTextView.setText(R.string.no_look_up_tips);
-                break;
-            case HEAD_DOWN:
-                tipsTextView.setText(R.string.no_look_down_tips);
-                break;
-        }
-    }
 }

@@ -2,17 +2,7 @@ package com.faceAI.demo.SysCamera.addFace;
 
 import static com.ai.face.base.addFace.AddFaceDispose.PERFORMANCE_MODE_ACCURATE;
 import static com.ai.face.base.addFace.AddFaceDispose.PERFORMANCE_MODE_FAST;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.CLOSE_EYE;
 import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.FACE_UNSTABLE;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.HEAD_CENTER;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.HEAD_DOWN;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.HEAD_LEFT;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.HEAD_RIGHT;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.HEAD_UP;
-import static com.ai.face.faceVerify.verify.VerifyStatus.ALIVE_DETECT_TYPE_ENUM.TILT_HEAD;
-import static com.ai.face.faceVerify.verify.VerifyStatus.VERIFY_DETECT_TIPS_ENUM.FACE_TOO_LARGE;
-import static com.ai.face.faceVerify.verify.VerifyStatus.VERIFY_DETECT_TIPS_ENUM.FACE_TOO_SMALL;
-import static com.ai.face.faceVerify.verify.VerifyStatus.VERIFY_DETECT_TIPS_ENUM.NO_FACE_REPEATEDLY;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
@@ -26,6 +16,7 @@ import com.ai.face.base.view.camera.CameraXBuilder;
 import com.faceAI.demo.R;
 import com.faceAI.demo.SysCamera.camera.FaceCameraXFragment;
 import com.faceAI.demo.base.AbsBaseActivity;
+import com.faceAI.demo.base.view.FaceCaptureTips;
 import com.faceAI.demo.base.view.FaceCoverView;
 
 /**
@@ -80,7 +71,12 @@ public class CaptureFaceActivity extends AbsBaseActivity {
 
             @Override
             public void onProcessTips(int actionCode) {
-                AddFaceTips(actionCode);
+                int message = actionCode == FACE_UNSTABLE
+                        ? R.string.keep_face_still_tips
+                        : FaceCaptureTips.messageFor(actionCode);
+                if (message != 0) {
+                    faceCoverView.setTipsText(message);
+                }
             }
         });
 
@@ -104,49 +100,6 @@ public class CaptureFaceActivity extends AbsBaseActivity {
 
     }
 
-
-    /**
-     * 添加人脸过程中的提示
-     *
-     */
-    private void AddFaceTips(int tipsCode) {
-        switch (tipsCode) {
-            case NO_FACE_REPEATEDLY:
-                faceCoverView.setTipsText(R.string.no_face_detected_tips);
-                break;
-
-            case FACE_TOO_SMALL:
-                faceCoverView.setTipsText(R.string.come_closer_tips);
-                break;
-            case FACE_TOO_LARGE:
-                faceCoverView.setTipsText(R.string.far_away_tips);
-                break;
-            case CLOSE_EYE:
-                faceCoverView.setTipsText(R.string.no_close_eye_tips);
-                break;
-            case FACE_UNSTABLE:
-                faceCoverView.setTipsText(R.string.keep_face_still_tips);
-                break;
-            case HEAD_CENTER:
-                faceCoverView.setTipsText(R.string.keep_face_tips);
-                break;
-            case TILT_HEAD:
-                faceCoverView.setTipsText(R.string.no_tilt_head_tips);
-                break;
-            case HEAD_LEFT:
-                faceCoverView.setTipsText(R.string.head_turn_left_tips);
-                break;
-            case HEAD_RIGHT:
-                faceCoverView.setTipsText(R.string.head_turn_right_tips);
-                break;
-            case HEAD_UP:
-                faceCoverView.setTipsText(R.string.no_look_up_tips);
-                break;
-            case HEAD_DOWN:
-                faceCoverView.setTipsText(R.string.no_look_down_tips);
-                break;
-        }
-    }
 
     @Override
     protected void onDestroy() {
