@@ -1,14 +1,10 @@
-<div align="right">
+<div align="left">
   <img src="https://badgen.net/badge/FaceAI%20SDK/Fast%20Face%20Recognition" alt="FaceAI SDK · Fast Face Recognition" />
 </div>
 
 **English** | [中文](README_CN.md)
 
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.ai.face.verifyPub">
-    <img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" height="50" alt="Get FaceAI on Google Play" />
-  </a>
-</p>
+# [New Cross SDK-HelloFace](https://helloface.dev)
 
 # [FaceAISDK for Android](https://github.com/FaceAISDK/FaceAISDK_Android)
 
@@ -67,6 +63,7 @@ api 'io.github.FaceAISDK:Android:Version' // UVC cameras also require the UVCAnd
 | React Native | [FaceRecognition_ReactNative](https://github.com/FaceAISDK/FaceRecognition_ReactNative) |
 
 > If FaceAISDK helps you, please consider giving the project a ⭐. Thank you!
+# [New Cross SDK-HelloFace](https://helloface.dev)
 
 ## Demo APK
 

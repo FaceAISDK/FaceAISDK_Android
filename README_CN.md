@@ -1,14 +1,10 @@
-<div align="right">
+<div align="left">
   <img src="https://badgen.net/badge/FaceAI%20SDK/%E5%BF%AB%E9%80%9F%E5%AE%9E%E7%8E%B0%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD" alt="FaceAI SDK · 快速实现人脸识别功能" />
 </div>
 
 [English](README.md) | **中文**
 
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.ai.face.verifyPub">
-    <img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" height="50" alt="在 Google Play 获取 FaceAI" />
-  </a>
-</p>
+# [新跨平台SDK-HelloFace](https://helloface.dev)
 
 # [FaceAISDK Android 版](https://github.com/FaceAISDK/FaceAISDK_Android)
 
@@ -67,6 +63,8 @@ api 'io.github.FaceAISDK:Android:Version' // 使用 UVC 协议摄像头时还须
 | React Native | [FaceRecognition_ReactNative](https://github.com/FaceAISDK/FaceRecognition_ReactNative) |
 
 > 如果 FaceAISDK 对你有帮助，欢迎为项目点亮 ⭐，谢谢！
+
+# [新跨平台SDK-HelloFace](https://helloface.dev)
 
 ## Demo APK 下载体验
 
